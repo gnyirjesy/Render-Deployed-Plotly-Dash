@@ -11,9 +11,9 @@ import pandas as pd
 
 #Dash and plotly libraries
 import dash
-import dash_core_components as dcc
-import dash_html_components as html
-from dash.dependencies import Input, Output
+from dash import dcc
+from dash import html
+from dash import Input, Output
 import plotly.graph_objs as go
 import plotly.express as px
 import plotly.io as pio
@@ -259,9 +259,7 @@ def update_CAC(goal, feature):
         #Determine the count towards goal for each segements within the feature 
         feature_stats = CAC_stats[[goal, feature]].groupby(feature).sum()
         #Remove segments of feature that do no have any count towards target goal
-        remove_features = [feature_stats.index[row] for row in 
-                 range(len(feature_stats[goal]))
-                 if feature_stats[goal][row] == 0]
+        remove_features = feature_stats.index[feature_stats[goal] == 0].tolist()
         CAC_stats = CAC_stats[~CAC_stats[feature].isin(remove_features)]
         
         #Define category ordering, and insights based on selected feature and goal
@@ -456,4 +454,4 @@ def update_funnel(ad_set1, ad_set2):
 
 #Add server clause
 if __name__ == '__main__':
-    app.run_server(debug=False)
+    app.run(debug=False)
